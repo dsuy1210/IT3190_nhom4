@@ -26,6 +26,6 @@
 - `user_id` hai dạng: 63,2% SteamID 17 chữ số, 36,8% tên tự đặt (ví dụ `js41637`) → luôn xử lý `user_id` như chuỗi, không ép sang số
 - Phiên bản đã dùng: Python 3.14.7, pandas 3.1.2, numpy 2.5.5, scikit-learn 1.9.1 (ghi vào mục "phương pháp và dữ liệu")
 ## Câu hỏi còn mở
+- Môn yêu cầu nộp `readme.txt`: khi nộp, chép từ `README.md` (README.md dùng cho GitHub, cập nhật trong quá trình làm)
 - Tập ứng viên khi đánh giá: đề xuất chỉ gồm game xuất hiện trong tập train (game không ai sở hữu không bao giờ có trong test → mô hình gợi ý chúng bị chấm sai oan); demo có thể bật gợi ý game mới (item cold start, lợi thế của content-based) → cần bạn C chốt cùng
 - Thư mục rỗng không được git theo dõi → cần file `.gitkeep` để đồng đội clone về vẫn có đủ thư mục
-- `.gitignore` đã bỏ dòng `CLAUDE.md` (chưa commit): xác nhận chủ ý đưa CLAUDE.md lên git
