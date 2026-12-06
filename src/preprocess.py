@@ -49,8 +49,7 @@ def filter_owned(owned: pd.DataFrame, core: pd.DataFrame) -> pd.DataFrame:
     """
     users = set(core["user_id"])
     items = set(core["item_id"])
-    mask = owned["user_id"].isin(users) & owned["item_id"].isin(items)        # mày điền: user_id thuộc users VÀ item_id thuộc items
-    return owned[mask].reset_index(drop=True)
+    mask = owned["user_id"].isin(users) & owned["item_id"].isin(items)
 
 
 def main() -> None:
