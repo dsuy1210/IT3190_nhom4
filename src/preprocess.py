@@ -2,7 +2,6 @@ import pandas as pd
 import numpy as np
 
 from src.split import split_all
-from pathlib import Path
 from src.io import INTERIM_DIR, ROOT
 
 PROCESSED_DIR = ROOT / "data" / "processed"
@@ -50,6 +49,7 @@ def filter_owned(owned: pd.DataFrame, core: pd.DataFrame) -> pd.DataFrame:
     users = set(core["user_id"])
     items = set(core["item_id"])
     mask = owned["user_id"].isin(users) & owned["item_id"].isin(items)
+    return owned[mask].reset_index(drop=True)
 
 
 def main() -> None:
@@ -59,23 +59,27 @@ def main() -> None:
     owned = filter_owned(owned, core)
     train, val, test = split_all(core)
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+    
+    keys = ["user_id", "item_id"]
+    train, val, test = (
+        t.merge(core, on=keys, how="left", validate="one_to_one")
+        for t in (train, val, test))
+    
     tables = {
         "owned": owned,
         "train": train,
         "val": val,
         "test": test,
     }
+
     print(f"signal: {len(signal):,} dòng | sau k-core: {len(core):,} dòng")
     print(f"user còn lại: {core['user_id'].nunique():,} | game còn lại: {core['item_id'].nunique():,}")
     print(f"owned: {len(owned):,} | train: {len(train):,} | val: {len(val):,} | test: {len(test):,}")
     print("tổng train+val+test == core:", len(train) + len(val) + len(test) == len(core))
+
     for name, df in tables.items():
         df.to_parquet(PROCESSED_DIR / f"{name}.parquet", index=False)
 
-    keys = ["user_id", "item_id"]
-    train, val, test = (
-        t.merge(core, on=keys, how="left", validate="one_to_one")
-        for t in (train, val, test))
 
-    if __name__ == "__main__":
-        main()
+if __name__ == "__main__":
+    main()
